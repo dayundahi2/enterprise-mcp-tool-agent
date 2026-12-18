@@ -1,0 +1,122 @@
+{
+  "observed_at": "2026-12-18T18:20:00+09:00",
+  "window_order": ["5m", "15m", "1h", "6h", "24h"],
+  "service_order": ["api-gateway", "order-api", "search-api", "catalog-api", "notification-worker", "auth-service"],
+  "services": {
+    "api-gateway": {
+      "display_name": "API Gateway",
+      "owner": "Platform SRE",
+      "last_deploy": {
+        "version": "api-gateway@4.12.0",
+        "previous_version": "api-gateway@4.11.2",
+        "deployed_at": "2026-12-10T09:30:00+09:00",
+        "status": "succeeded",
+        "canary_status": "passed",
+        "canary_traffic_pct": 100
+      },
+      "windows": {
+        "5m": {"p50_latency_ms": 210, "p95_latency_ms": 980, "p99_latency_ms": 1890, "error_rate_pct": 10.2, "requests_per_sec": 3420, "cpu_utilization_pct": 79.4, "memory_utilization_pct": 63.2, "db_connection_pool": {"active": 22, "max": 40, "waiting": 0, "timeout_count": 0}, "cache_hit_rate_pct": 87.5, "evictions_per_min": 0, "redis_memory_utilization_pct": 58.2, "rate_limit_429_count": 318, "consumer_lag": 0},
+        "15m": {"p50_latency_ms": 180, "p95_latency_ms": 820, "p99_latency_ms": 1560, "error_rate_pct": 8.7, "requests_per_sec": 3100, "cpu_utilization_pct": 74.1, "memory_utilization_pct": 61.0, "db_connection_pool": {"active": 18, "max": 40, "waiting": 0, "timeout_count": 0}, "cache_hit_rate_pct": 88.1, "evictions_per_min": 0, "redis_memory_utilization_pct": 57.4, "rate_limit_429_count": 612, "consumer_lag": 0},
+        "1h": {"p50_latency_ms": 140, "p95_latency_ms": 610, "p99_latency_ms": 1180, "error_rate_pct": 6.8, "requests_per_sec": 2700, "cpu_utilization_pct": 66.2, "memory_utilization_pct": 59.8, "db_connection_pool": {"active": 16, "max": 40, "waiting": 0, "timeout_count": 0}, "cache_hit_rate_pct": 89.0, "evictions_per_min": 0, "redis_memory_utilization_pct": 56.8, "rate_limit_429_count": 1240, "consumer_lag": 0},
+        "6h": {"p50_latency_ms": 60, "p95_latency_ms": 210, "p99_latency_ms": 240, "error_rate_pct": 0.4, "requests_per_sec": 1820, "cpu_utilization_pct": 41.5, "memory_utilization_pct": 54.2, "db_connection_pool": {"active": 12, "max": 40, "waiting": 0, "timeout_count": 0}, "cache_hit_rate_pct": 93.4, "evictions_per_min": 0, "redis_memory_utilization_pct": 54.1, "rate_limit_429_count": 38, "consumer_lag": 0},
+        "24h": {"p50_latency_ms": 58, "p95_latency_ms": 200, "p99_latency_ms": 220, "error_rate_pct": 0.3, "requests_per_sec": 1750, "cpu_utilization_pct": 40.8, "memory_utilization_pct": 53.9, "db_connection_pool": {"active": 12, "max": 40, "waiting": 0, "timeout_count": 0}, "cache_hit_rate_pct": 93.8, "evictions_per_min": 0, "redis_memory_utilization_pct": 53.7, "rate_limit_429_count": 64, "consumer_lag": 0}
+      }
+    },
+    "order-api": {
+      "display_name": "Order API",
+      "owner": "Commerce Platform",
+      "last_deploy": {
+        "version": "order-api@2.8.1",
+        "previous_version": "order-api@2.8.0",
+        "deployed_at": "2026-12-18T14:05:00+09:00",
+        "status": "succeeded",
+        "canary_status": "passed",
+        "canary_traffic_pct": 100
+      },
+      "windows": {
+        "5m": {"p50_latency_ms": 460, "p95_latency_ms": 2680, "p99_latency_ms": 5210, "error_rate_pct": 14.1, "requests_per_sec": 410, "cpu_utilization_pct": 48.3, "memory_utilization_pct": 69.1, "db_connection_pool": {"active": 50, "max": 50, "waiting": 41, "timeout_count": 61}, "cache_hit_rate_pct": 91.8, "evictions_per_min": 0, "redis_memory_utilization_pct": 56.2, "rate_limit_429_count": 6, "consumer_lag": 0},
+        "15m": {"p50_latency_ms": 420, "p95_latency_ms": 2450, "p99_latency_ms": 4820, "error_rate_pct": 12.4, "requests_per_sec": 420, "cpu_utilization_pct": 46.8, "memory_utilization_pct": 68.5, "db_connection_pool": {"active": 50, "max": 50, "waiting": 32, "timeout_count": 118}, "cache_hit_rate_pct": 92.1, "evictions_per_min": 0, "redis_memory_utilization_pct": 56.4, "rate_limit_429_count": 14, "consumer_lag": 0},
+        "1h": {"p50_latency_ms": 210, "p95_latency_ms": 980, "p99_latency_ms": 2100, "error_rate_pct": 6.2, "requests_per_sec": 405, "cpu_utilization_pct": 44.1, "memory_utilization_pct": 67.9, "db_connection_pool": {"active": 50, "max": 50, "waiting": 9, "timeout_count": 152}, "cache_hit_rate_pct": 92.6, "evictions_per_min": 0, "redis_memory_utilization_pct": 55.9, "rate_limit_429_count": 22, "consumer_lag": 0},
+        "6h": {"p50_latency_ms": 75, "p95_latency_ms": 290, "p99_latency_ms": 640, "error_rate_pct": 1.4, "requests_per_sec": 390, "cpu_utilization_pct": 38.7, "memory_utilization_pct": 64.3, "db_connection_pool": {"active": 38, "max": 50, "waiting": 0, "timeout_count": 168}, "cache_hit_rate_pct": 93.8, "evictions_per_min": 0, "redis_memory_utilization_pct": 55.1, "rate_limit_429_count": 18, "consumer_lag": 0},
+        "24h": {"p50_latency_ms": 62, "p95_latency_ms": 220, "p99_latency_ms": 410, "error_rate_pct": 0.6, "requests_per_sec": 385, "cpu_utilization_pct": 35.2, "memory_utilization_pct": 63.8, "db_connection_pool": {"active": 31, "max": 50, "waiting": 0, "timeout_count": 170}, "cache_hit_rate_pct": 94.0, "evictions_per_min": 0, "redis_memory_utilization_pct": 54.8, "rate_limit_429_count": 41, "consumer_lag": 0}
+      }
+    },
+    "search-api": {
+      "display_name": "Search API",
+      "owner": "Search Platform",
+      "last_deploy": {
+        "version": "search-api@3.4.0",
+        "previous_version": "search-api@3.3.2",
+        "deployed_at": "2026-12-16T11:20:00+09:00",
+        "status": "succeeded",
+        "canary_status": "passed",
+        "canary_traffic_pct": 100
+      },
+      "windows": {
+        "5m": {"p50_latency_ms": 280, "p95_latency_ms": 1120, "p99_latency_ms": 2480, "error_rate_pct": 5.1, "requests_per_sec": 540, "cpu_utilization_pct": 55.2, "memory_utilization_pct": 67.0, "db_connection_pool": {"active": 26, "max": 40, "waiting": 9, "timeout_count": 6}, "cache_hit_rate_pct": 36.8, "evictions_per_min": 1580, "redis_memory_utilization_pct": 98.9, "rate_limit_429_count": 1, "consumer_lag": 0},
+        "15m": {"p50_latency_ms": 240, "p95_latency_ms": 940, "p99_latency_ms": 2140, "error_rate_pct": 4.3, "requests_per_sec": 560, "cpu_utilization_pct": 52.4, "memory_utilization_pct": 66.2, "db_connection_pool": {"active": 22, "max": 40, "waiting": 6, "timeout_count": 12}, "cache_hit_rate_pct": 41.2, "evictions_per_min": 1240, "redis_memory_utilization_pct": 98.4, "rate_limit_429_count": 2, "consumer_lag": 0},
+        "1h": {"p50_latency_ms": 150, "p95_latency_ms": 560, "p99_latency_ms": 1420, "error_rate_pct": 2.9, "requests_per_sec": 550, "cpu_utilization_pct": 48.6, "memory_utilization_pct": 64.8, "db_connection_pool": {"active": 19, "max": 40, "waiting": 3, "timeout_count": 18}, "cache_hit_rate_pct": 58.6, "evictions_per_min": 890, "redis_memory_utilization_pct": 97.1, "rate_limit_429_count": 4, "consumer_lag": 0},
+        "6h": {"p50_latency_ms": 65, "p95_latency_ms": 240, "p99_latency_ms": 290, "error_rate_pct": 0.3, "requests_per_sec": 520, "cpu_utilization_pct": 37.1, "memory_utilization_pct": 60.1, "db_connection_pool": {"active": 14, "max": 40, "waiting": 0, "timeout_count": 18}, "cache_hit_rate_pct": 93.4, "evictions_per_min": 12, "redis_memory_utilization_pct": 71.2, "rate_limit_429_count": 9, "consumer_lag": 0},
+        "24h": {"p50_latency_ms": 60, "p95_latency_ms": 220, "p99_latency_ms": 260, "error_rate_pct": 0.2, "requests_per_sec": 515, "cpu_utilization_pct": 36.4, "memory_utilization_pct": 59.7, "db_connection_pool": {"active": 14, "max": 40, "waiting": 0, "timeout_count": 19}, "cache_hit_rate_pct": 95.1, "evictions_per_min": 4, "redis_memory_utilization_pct": 68.8, "rate_limit_429_count": 16, "consumer_lag": 0}
+      }
+    },
+    "catalog-api": {
+      "display_name": "Catalog API",
+      "owner": "Commerce Platform",
+      "last_deploy": {
+        "version": "catalog-api@2.14.0",
+        "previous_version": "catalog-api@2.13.4",
+        "deployed_at": "2026-12-18T18:02:00+09:00",
+        "status": "canary_failed",
+        "canary_status": "failed",
+        "canary_traffic_pct": 25,
+        "canary_error_rate_pct": 9.6
+      },
+      "windows": {
+        "5m": {"p50_latency_ms": 190, "p95_latency_ms": 760, "p99_latency_ms": 1650, "error_rate_pct": 9.6, "requests_per_sec": 390, "cpu_utilization_pct": 46.0, "memory_utilization_pct": 57.4, "db_connection_pool": {"active": 16, "max": 40, "waiting": 0, "timeout_count": 0}, "cache_hit_rate_pct": 90.4, "evictions_per_min": 0, "redis_memory_utilization_pct": 58.9, "rate_limit_429_count": 0, "consumer_lag": 0},
+        "15m": {"p50_latency_ms": 150, "p95_latency_ms": 610, "p99_latency_ms": 1320, "error_rate_pct": 5.8, "requests_per_sec": 380, "cpu_utilization_pct": 44.2, "memory_utilization_pct": 56.8, "db_connection_pool": {"active": 14, "max": 40, "waiting": 0, "timeout_count": 0}, "cache_hit_rate_pct": 91.2, "evictions_per_min": 0, "redis_memory_utilization_pct": 58.2, "rate_limit_429_count": 0, "consumer_lag": 0},
+        "1h": {"p50_latency_ms": 80, "p95_latency_ms": 300, "p99_latency_ms": 640, "error_rate_pct": 2.4, "requests_per_sec": 370, "cpu_utilization_pct": 40.5, "memory_utilization_pct": 55.1, "db_connection_pool": {"active": 13, "max": 40, "waiting": 0, "timeout_count": 0}, "cache_hit_rate_pct": 92.4, "evictions_per_min": 0, "redis_memory_utilization_pct": 57.5, "rate_limit_429_count": 1, "consumer_lag": 0},
+        "6h": {"p50_latency_ms": 60, "p95_latency_ms": 200, "p99_latency_ms": 250, "error_rate_pct": 0.3, "requests_per_sec": 365, "cpu_utilization_pct": 31.2, "memory_utilization_pct": 53.6, "db_connection_pool": {"active": 12, "max": 40, "waiting": 0, "timeout_count": 0}, "cache_hit_rate_pct": 93.5, "evictions_per_min": 0, "redis_memory_utilization_pct": 57.0, "rate_limit_429_count": 3, "consumer_lag": 0},
+        "24h": {"p50_latency_ms": 58, "p95_latency_ms": 195, "p99_latency_ms": 235, "error_rate_pct": 0.2, "requests_per_sec": 360, "cpu_utilization_pct": 30.8, "memory_utilization_pct": 53.2, "db_connection_pool": {"active": 12, "max": 40, "waiting": 0, "timeout_count": 0}, "cache_hit_rate_pct": 93.9, "evictions_per_min": 0, "redis_memory_utilization_pct": 56.8, "rate_limit_429_count": 12, "consumer_lag": 0}
+      }
+    },
+    "notification-worker": {
+      "display_name": "Notification Worker",
+      "owner": "Notification Platform",
+      "last_deploy": {
+        "version": "notification-worker@1.11.0",
+        "previous_version": "notification-worker@1.10.3",
+        "deployed_at": "2026-12-09T15:40:00+09:00",
+        "status": "succeeded",
+        "canary_status": "passed",
+        "canary_traffic_pct": 100
+      },
+      "windows": {
+        "5m": {"p50_latency_ms": 70, "p95_latency_ms": 220, "p99_latency_ms": 340, "error_rate_pct": 1.0, "requests_per_sec": 255, "cpu_utilization_pct": 58.2, "memory_utilization_pct": 62.1, "db_connection_pool": {"active": 10, "max": 30, "waiting": 0, "timeout_count": 0}, "cache_hit_rate_pct": 90.0, "evictions_per_min": 0, "redis_memory_utilization_pct": 55.0, "rate_limit_429_count": 0, "consumer_lag": 22600, "inflow_per_sec": 255, "consume_per_sec": 88, "consumer_instances": 3, "dlq_count": 9},
+        "15m": {"p50_latency_ms": 65, "p95_latency_ms": 200, "p99_latency_ms": 320, "error_rate_pct": 0.9, "requests_per_sec": 240, "cpu_utilization_pct": 56.4, "memory_utilization_pct": 61.5, "db_connection_pool": {"active": 9, "max": 30, "waiting": 0, "timeout_count": 0}, "cache_hit_rate_pct": 90.5, "evictions_per_min": 0, "redis_memory_utilization_pct": 54.8, "rate_limit_429_count": 0, "consumer_lag": 18400, "inflow_per_sec": 240, "consume_per_sec": 95, "consumer_instances": 3, "dlq_count": 27},
+        "1h": {"p50_latency_ms": 60, "p95_latency_ms": 190, "p99_latency_ms": 300, "error_rate_pct": 0.5, "requests_per_sec": 210, "cpu_utilization_pct": 51.0, "memory_utilization_pct": 60.2, "db_connection_pool": {"active": 9, "max": 30, "waiting": 0, "timeout_count": 0}, "cache_hit_rate_pct": 91.0, "evictions_per_min": 0, "redis_memory_utilization_pct": 54.2, "rate_limit_429_count": 0, "consumer_lag": 9800, "inflow_per_sec": 210, "consume_per_sec": 150, "consumer_instances": 3, "dlq_count": 44},
+        "6h": {"p50_latency_ms": 55, "p95_latency_ms": 180, "p99_latency_ms": 280, "error_rate_pct": 0.2, "requests_per_sec": 140, "cpu_utilization_pct": 38.0, "memory_utilization_pct": 58.0, "db_connection_pool": {"active": 8, "max": 30, "waiting": 0, "timeout_count": 0}, "cache_hit_rate_pct": 92.0, "evictions_per_min": 0, "redis_memory_utilization_pct": 53.5, "rate_limit_429_count": 0, "consumer_lag": 0, "inflow_per_sec": 140, "consume_per_sec": 142, "consumer_instances": 3, "dlq_count": 3},
+        "24h": {"p50_latency_ms": 55, "p95_latency_ms": 178, "p99_latency_ms": 275, "error_rate_pct": 0.2, "requests_per_sec": 135, "cpu_utilization_pct": 37.5, "memory_utilization_pct": 57.8, "db_connection_pool": {"active": 8, "max": 30, "waiting": 0, "timeout_count": 0}, "cache_hit_rate_pct": 92.3, "evictions_per_min": 0, "redis_memory_utilization_pct": 53.3, "rate_limit_429_count": 0, "consumer_lag": 0, "inflow_per_sec": 135, "consume_per_sec": 136, "consumer_instances": 3, "dlq_count": 7}
+      }
+    },
+    "auth-service": {
+      "display_name": "Auth Service",
+      "owner": "Identity Platform",
+      "last_deploy": {
+        "version": "auth-service@1.19.2",
+        "previous_version": "auth-service@1.19.1",
+        "deployed_at": "2026-12-15T10:00:00+09:00",
+        "status": "succeeded",
+        "canary_status": "passed",
+        "canary_traffic_pct": 100
+      },
+      "windows": {
+        "5m": {"p50_latency_ms": 52, "p95_latency_ms": 140, "p99_latency_ms": 205, "error_rate_pct": 0.1, "requests_per_sec": 860, "cpu_utilization_pct": 28.4, "memory_utilization_pct": 51.2, "db_connection_pool": {"active": 12, "max": 40, "waiting": 0, "timeout_count": 0}, "cache_hit_rate_pct": 97.1, "evictions_per_min": 0, "redis_memory_utilization_pct": 52.0, "rate_limit_429_count": 0, "consumer_lag": 0},
+        "15m": {"p50_latency_ms": 52, "p95_latency_ms": 140, "p99_latency_ms": 210, "error_rate_pct": 0.1, "requests_per_sec": 850, "cpu_utilization_pct": 28.0, "memory_utilization_pct": 51.0, "db_connection_pool": {"active": 12, "max": 40, "waiting": 0, "timeout_count": 0}, "cache_hit_rate_pct": 97.2, "evictions_per_min": 0, "redis_memory_utilization_pct": 51.8, "rate_limit_429_count": 0, "consumer_lag": 0},
+        "1h": {"p50_latency_ms": 54, "p95_latency_ms": 145, "p99_latency_ms": 218, "error_rate_pct": 0.1, "requests_per_sec": 845, "cpu_utilization_pct": 28.6, "memory_utilization_pct": 51.4, "db_connection_pool": {"active": 12, "max": 40, "waiting": 0, "timeout_count": 0}, "cache_hit_rate_pct": 97.0, "evictions_per_min": 0, "redis_memory_utilization_pct": 51.9, "rate_limit_429_count": 2, "consumer_lag": 0},
+        "6h": {"p50_latency_ms": 55, "p95_latency_ms": 148, "p99_latency_ms": 224, "error_rate_pct": 0.2, "requests_per_sec": 840, "cpu_utilization_pct": 29.1, "memory_utilization_pct": 52.0, "db_connection_pool": {"active": 13, "max": 40, "waiting": 0, "timeout_count": 0}, "cache_hit_rate_pct": 96.8, "evictions_per_min": 0, "redis_memory_utilization_pct": 52.4, "rate_limit_429_count": 5, "consumer_lag": 0},
+        "24h": {"p50_latency_ms": 56, "p95_latency_ms": 150, "p99_latency_ms": 230, "error_rate_pct": 0.2, "requests_per_sec": 835, "cpu_utilization_pct": 29.3, "memory_utilization_pct": 52.2, "db_connection_pool": {"active": 13, "max": 40, "waiting": 0, "timeout_count": 0}, "cache_hit_rate_pct": 96.7, "evictions_per_min": 0, "redis_memory_utilization_pct": 52.6, "rate_limit_429_count": 11, "consumer_lag": 0}
+      }
+    }
+  }
+}

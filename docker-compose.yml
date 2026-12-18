@@ -1,0 +1,29 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: enterprise-mcp-tool-agent:latest
+    container_name: enterprise-mcp-tool-agent
+    ports:
+      - "8000:8000"
+    environment:
+      DATA_DIR: /app/data
+      LLM_PROVIDER: ${LLM_PROVIDER:-auto}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_BASE_URL: ${OPENAI_BASE_URL:-https://api.openai.com/v1}
+      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-4o-mini}
+      MAX_STEPS: ${MAX_STEPS:-4}
+      DEFAULT_WINDOW: ${DEFAULT_WINDOW:-15m}
+      REQUEST_TIMEOUT: ${REQUEST_TIMEOUT:-30}
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import sys, urllib.request; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3).getcode() == 200 else 1)"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    restart: unless-stopped

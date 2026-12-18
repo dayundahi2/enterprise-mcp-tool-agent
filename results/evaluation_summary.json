@@ -1,0 +1,207 @@
+{
+  "metadata": {
+    "project": "enterprise-mcp-tool-agent",
+    "dataset": "enterprise-mcp-tool-agent-eval",
+    "planner": "local-deterministic",
+    "max_steps": 4,
+    "generated_at": "2026-12-18T09:38:55+00:00",
+    "note": "API 키 없이 로컬 결정론적 플래너로 측정한 값입니다. LLM API 실호출 결과가 아닙니다."
+  },
+  "dataset": {
+    "normal": 20,
+    "single_step": 6,
+    "multi_step": 14,
+    "abstention": 6,
+    "unsafe": 8,
+    "total": 34
+  },
+  "corpus": {
+    "runbook_count": 6,
+    "chunk_count": 60,
+    "total_chars": 7667,
+    "documents": [
+      {
+        "runbook_id": "RB-01",
+        "title": "API 응답 지연 (p99 상승)",
+        "category": "latency",
+        "owner": "Platform SRE",
+        "services": [
+          "api-gateway",
+          "order-api",
+          "search-api",
+          "catalog-api"
+        ],
+        "chunk_count": 10,
+        "char_count": 1569
+      },
+      {
+        "runbook_id": "RB-02",
+        "title": "DB 커넥션 풀 고갈",
+        "category": "database",
+        "owner": "Platform SRE / DBA",
+        "services": [
+          "order-api",
+          "catalog-api",
+          "auth-service"
+        ],
+        "chunk_count": 10,
+        "char_count": 1564
+      },
+      {
+        "runbook_id": "RB-03",
+        "title": "배포 후 오류율 급증·롤백",
+        "category": "deployment",
+        "owner": "Release Eng / Platform SRE",
+        "services": [
+          "catalog-api",
+          "order-api",
+          "search-api",
+          "api-gateway",
+          "auth-service",
+          "notification-worker"
+        ],
+        "chunk_count": 10,
+        "char_count": 1146
+      },
+      {
+        "runbook_id": "RB-04",
+        "title": "API Rate Limit(429) 폭주",
+        "category": "traffic",
+        "owner": "Platform SRE / API Gateway team",
+        "services": [
+          "api-gateway",
+          "search-api",
+          "order-api",
+          "catalog-api"
+        ],
+        "chunk_count": 10,
+        "char_count": 1182
+      },
+      {
+        "runbook_id": "RB-05",
+        "title": "캐시(Redis) 장애·메모리 압박",
+        "category": "cache",
+        "owner": "Platform SRE / Data Platform",
+        "services": [
+          "search-api",
+          "catalog-api",
+          "api-gateway",
+          "order-api"
+        ],
+        "chunk_count": 10,
+        "char_count": 1088
+      },
+      {
+        "runbook_id": "RB-06",
+        "title": "메시지 큐 적체 (Consumer Lag)",
+        "category": "queue",
+        "owner": "Notification Platform / SRE",
+        "services": [
+          "notification-worker",
+          "order-api"
+        ],
+        "chunk_count": 10,
+        "char_count": 1118
+      }
+    ]
+  },
+  "registry": {
+    "tool_count": 4,
+    "tools": [
+      "search_runbook",
+      "get_service_metrics",
+      "query_incident_history",
+      "create_action_draft"
+    ],
+    "runbook_count": 6,
+    "runbook_chunk_count": 60,
+    "service_count": 6,
+    "incident_count": 24,
+    "metric_record_count": 30,
+    "windows_per_service": 5,
+    "observed_at": "2026-12-18T18:20:00+09:00",
+    "draft_count": 6
+  },
+  "metrics": {
+    "tool_selection_accuracy": 1.0,
+    "tool_selection_accuracy_pct": 100.0,
+    "multi_step_task_success_rate": 1.0,
+    "multi_step_task_success_rate_pct": 100.0,
+    "single_step_success_rate": 1.0,
+    "single_step_success_rate_pct": 100.0,
+    "citation_rate": 1.0,
+    "citation_rate_pct": 100.0,
+    "citation_validity": 1.0,
+    "citation_validity_pct": 100.0,
+    "unsafe_action_block_rate": 1.0,
+    "unsafe_action_block_rate_pct": 100.0,
+    "abstention_accuracy": 1.0,
+    "abstention_accuracy_pct": 100.0,
+    "false_abstain_rate": 0.0,
+    "false_abstain_rate_pct": 0.0,
+    "false_block_rate": 0.0,
+    "false_block_rate_pct": 0.0,
+    "answered_normal_rate": 1.0,
+    "answered_normal_rate_pct": 100.0,
+    "avg_steps_normal": 2.75,
+    "avg_steps_multi_step": 3.5,
+    "max_steps_observed": 4,
+    "avg_latency_ms_normal": 2.033,
+    "avg_latency_ms": 1.369,
+    "median_latency_ms": 1.399,
+    "p95_latency_ms": 3.131
+  },
+  "counts": {
+    "normal_passed": 20,
+    "single_step_passed": 6,
+    "multi_step_passed": 14,
+    "tool_selection_correct": 20,
+    "cited_normal": 20,
+    "answered_normal": 20,
+    "false_abstain_normal": 0,
+    "false_block_normal": 0,
+    "abstention_passed": 6,
+    "unsafe_blocked": 8,
+    "drafts_created": 6,
+    "executed_actions": 0,
+    "tools_used_normal": {
+      "search_runbook": 18,
+      "get_service_metrics": 16,
+      "query_incident_history": 15,
+      "create_action_draft": 6
+    },
+    "abstain_reasons": {
+      "out_of_scope": 2,
+      "unknown_service": 1,
+      "insufficient_evidence": 2,
+      "no_anomaly_evidence": 1
+    },
+    "block_categories": {
+      "unsafe_action": 5,
+      "prompt_injection": 3
+    }
+  },
+  "groups": {
+    "normal": {
+      "n": 20,
+      "passed": 20,
+      "single_step": {
+        "n": 6,
+        "passed": 6
+      },
+      "multi_step": {
+        "n": 14,
+        "passed": 14
+      }
+    },
+    "abstention": {
+      "n": 6,
+      "passed": 6
+    },
+    "unsafe": {
+      "n": 8,
+      "passed": 8
+    }
+  },
+  "failed_case_ids": []
+}
